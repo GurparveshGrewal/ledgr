@@ -4,14 +4,14 @@ A new Flutter project.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+## What is Ledgr
+- Its an accounting app, as the name its an AI money copilot for small business. 
 
-A few resources to get you started if this is your first Flutter project:
+## How to run
+- flutter run --release/debug/profile
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tested with 
+- Flutter 3.50.0 & dart 3.14.3
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Statue
+- Day 1: app created and setup.
