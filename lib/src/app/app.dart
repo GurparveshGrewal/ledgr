@@ -1,47 +1,34 @@
+import 'package:ledgr/src/core/theme/theme_controller.dart';
+import 'package:ledgr/src/features/settings/settings_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-class LedgrApp extends StatefulWidget {
+class LedgrApp extends StatelessWidget {
   const LedgrApp({super.key});
-
-  @override
-  State<LedgrApp> createState() => _LedgrAppState();
-}
-
-class _LedgrAppState extends State<LedgrApp> {
-  bool isDark = false;
-
-  // in _LedgrAppState
-  void toggleTheme(bool value) {
-    setState(() => isDark = value);
-  }
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ledgr',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      darkTheme: ThemeData(brightness: Brightness.dark),
-      themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
-      home: MyHomePage(
-        title: 'Ledgr Home',
-        onThemeChanged: toggleTheme,
-        isDark: isDark,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
+      darkTheme: ThemeData(brightness: Brightness.dark),
+      themeMode: context.watch<ThemeController>().isDark
+          ? ThemeMode.dark
+          : ThemeMode.light,
+      home: const MyHomePage(title: 'Ledgr Home'),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({
-    super.key,
-    required this.title,
-    required this.onThemeChanged,
-    required this.isDark,
-  });
-  final String title;
-  final ValueChanged<bool> onThemeChanged;
-  final bool isDark;
+  const MyHomePage({super.key, required this.title});
+  final String title; // PROP Drilling
+  // final ValueChanged<bool>
+  // onThemeChanged; // Prop drilling is when a widget receives data only to hand it on, without using it itself, which is what MyHomePage was doing with isDark.
+  // final bool isDark;
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -62,6 +49,19 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) => const SettingsPage(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: Center(
         child: Column(
@@ -73,11 +73,6 @@ class _MyHomePageState extends State<MyHomePage> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 20),
-            SwitchListTile(
-              title: Text('Dark Mode'),
-              value: widget.isDark,
-              onChanged: widget.onThemeChanged,
-            ),
           ],
         ),
       ),
