@@ -5,7 +5,8 @@ class ThemeController extends ChangeNotifier {
 
   bool get isDark => _isDark;
 
-  void toggleTheme(bool value) {
+  void setDarkMode(bool value) {
+    if (value == _isDark) return; // avoiding unnecessary rebuilds
     _isDark = value;
     notifyListeners();
   }

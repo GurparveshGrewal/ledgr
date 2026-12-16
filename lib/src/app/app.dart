@@ -1,16 +1,11 @@
 import 'package:ledgr/src/core/theme/theme_controller.dart';
-import 'package:ledgr/src/features/settings/settings.dart';
+import 'package:ledgr/src/features/settings/settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class LedgrApp extends StatefulWidget {
+class LedgrApp extends StatelessWidget {
   const LedgrApp({super.key});
 
-  @override
-  State<LedgrApp> createState() => _LedgrAppState();
-}
-
-class _LedgrAppState extends State<LedgrApp> {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -23,7 +18,7 @@ class _LedgrAppState extends State<LedgrApp> {
       themeMode: context.watch<ThemeController>().isDark
           ? ThemeMode.dark
           : ThemeMode.light,
-      home: MyHomePage(title: 'Ledgr Home'),
+      home: const MyHomePage(title: 'Ledgr Home'),
     );
   }
 }
@@ -32,7 +27,7 @@ class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
   final String title; // PROP Drilling
   // final ValueChanged<bool>
-  // onThemeChanged; // PROP Drilling  - means when a widget receives data from its parent widget, it is called prop drilling. In this case, the onThemeChanged callback is passed down from the LedgrApp widget to the MyHomePage widget, allowing the child widget to communicate with its parent and trigger a theme change.
+  // onThemeChanged; // Prop drilling is when a widget receives data only to hand it on, without using it itself, which is what MyHomePage was doing with isDark.
   // final bool isDark;
 
   @override
@@ -60,7 +55,9 @@ class _MyHomePageState extends State<MyHomePage> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute<void>(builder: (context) => SettingsPage()),
+                MaterialPageRoute<void>(
+                  builder: (context) => const SettingsPage(),
+                ),
               );
             },
           ),
