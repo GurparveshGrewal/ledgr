@@ -16,7 +16,9 @@ class SettingsPage extends StatelessWidget {
           children: [
             SwitchListTile(
               title: const Text('Dark Mode'),
-              value: context.watch<ThemeController>().isDark,
+              value: context
+                  .watch<ThemeController>()
+                  .isDark, // wtahc still rebuilds or listne to all changes emit/announced.
               onChanged: (value) {
                 context.read<ThemeController>().setDarkMode(value);
               },
